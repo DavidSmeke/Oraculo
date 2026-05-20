@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORÁCULO — Inteligencia de Mercado Asistida por IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,700;9..144,900&family=JetBrains+Mono:wght@300;400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0b0d;
+    --bg-elev: #111316;
+    --bg-card: #15181c;
+    --line: #1f2329;
+    --line-bright: #2d333b;
+    --text: #e8e6e1;
+    --text-dim: #8a8b8e;
+    --text-mute: #54565a;
+    --accent: #d4a574;
+    --accent-bright: #f4c98a;
+    --green: #4ade80;
+    --red: #ef4444;
+    --serif: 'Fraunces', serif;
+    --sans: 'Manrope', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(212, 165, 116, 0.06), transparent 40%),
+      radial-gradient(circle at 85% 60%, rgba(74, 222, 128, 0.03), transparent 50%);
+  }
+
+  /* Noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ━━ NAV ━━ */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 1.25rem 3rem;
+    backdrop-filter: blur(20px);
+    background: rgba(10, 11, 13, 0.7);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 1.5rem;
+    letter-spacing: 0.15em;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .logo::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--accent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.85); }
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-cta {
+    padding: 0.65rem 1.5rem;
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+
+  .nav-cta:hover {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  /* ━━ HERO ━━ */
+  .hero {
+    min-height: 100vh;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hero-content { position: relative; z-index: 2; }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(2.5rem, 6vw, 5.5rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+  }
+
+  h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--text-dim);
+    max-width: 540px;
+    margin-bottom: 3rem;
+    line-height: 1.7;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    padding: 1rem 2rem;
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-bright);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(212, 165, 116, 0.3);
+  }
+
+  .btn-secondary {
+    padding: 1rem 2rem;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--line-bright);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--text);
+    background: var(--bg-card);
+  }
+
+  /* ━━ TERMINAL ━━ */
+  .terminal {
+    background: var(--bg-card);
+    border: 1px solid var(--line-bright);
+    border-radius: 4px;
+    padding: 1.5rem;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    position: relative;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+  }
+
+  .terminal-header {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--text-mute);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .live-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    margin-right: 0.5rem;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  .ticker-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 100px 100px;
+    padding: 0.65rem 0;
+    border-bottom: 1px dashed var(--line);
+    align-items: center;
+  }
+
+  .ticker-row:last-child { border-bottom: none; }
+
+  .ticker-sym {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .ticker-name {
+    color: var(--text-dim);
+    font-size: 0.7rem;
+  }
+
+  .ticker-price { text-align: right; }
+
+  .ticker-change {
+    text-align: right;
+    font-weight: 500;
+  }
+
+  .up { color: var(--green); }
+  .down { color: var(--red); }
+
+  .confidence-bar {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .confidence-label {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-mute);
+    font-size: 0.7rem;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .confidence-track {
+    height: 4px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .confidence-fill {
+    height: 100%;
+    width: 78%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+    animation: fillIn 2s ease-out;
+  }
+
+  @keyframes fillIn {
+    from { width: 0; }
+  }
+
+  /* ━━ MARQUEE ━━ */
+  .marquee {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 1rem 0;
+    overflow: hidden;
+    background: var(--bg-elev);
+    margin: 4rem 0;
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 4rem;
+    animation: scroll 40s linear infinite;
+    white-space: nowrap;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+  }
+
+  @keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .marquee-item {
+    color: var(--text-dim);
+  }
+
+  .marquee-item .sym { color: var(--accent); margin-right: 0.5rem; }
+
+  /* ━━ SECTIONS ━━ */
+  section {
+    padding: 6rem 3rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .section-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  h2 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    max-width: 800px;
+  }
+
+  h2 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .section-sub {
+    color: var(--text-dim);
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin-bottom: 4rem;
+  }
+
+  /* ━━ FACTORS GRID ━━ */
+  .factors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .factor {
+    background: var(--bg);
+    padding: 2.5rem;
+    transition: background 0.4s;
+    position: relative;
+  }
+
+  .factor:hover {
+    background: var(--bg-card);
+  }
+
+  .factor-num {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--text-mute);
+    letter-spacing: 0.15em;
+    margin-bottom: 1.5rem;
+  }
+
+  .factor h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .factor p {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .factor-icon {
+    position: absolute;
+    top: 2.5rem;
+    right: 2.5rem;
+    font-family: var(--mono);
+    color: var(--accent);
+    opacity: 0.4;
+    font-size: 1.2rem;
+  }
+
+  /* ━━ PRICING ━━ */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    max-width: 1100px;
+  }
+
+  .plan {
+    border: 1px solid var(--line-bright);
+    padding: 3rem;
+    position: relative;
+    background: var(--bg-card);
+    transition: all 0.4s;
+  }
+
+  .plan:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+  }
+
+  .plan.featured {
+    border-color: var(--accent);
+    background: linear-gradient(180deg, var(--bg-card) 0%, rgba(212, 165, 116, 0.04) 100%);
+  }
+
+  .plan.featured::before {
+    content: 'RECOMENDADO';
+    position: absolute;
+    top: -10px;
+    right: 2rem;
+    background: var(--accent);
+    color: var(--bg);
+    padding: 0.3rem 1rem;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+  }
+
+  .plan-name {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .plan-tagline {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+    min-height: 2.6rem;
+  }
+
+  .plan-price {
+    font-family: var(--serif);
+    font-size: 3.5rem;
+    font-weight: 300;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .plan-price-cents { font-size: 1.5rem; color: var(--text-dim); }
+  .plan-period {
+    font-family: var(--mono);
+    color: var(--text-mute);
+    font-size: 0.8rem;
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .plan-features {
+    list-style: none;
+    margin-bottom: 2.5rem;
+  }
+
+  .plan-features li {
+    padding: 0.75rem 0;
+    border-bottom: 1px dashed var(--line);
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .plan-features li::before {
+    content: '→';
+    color: var(--accent);
+    font-family: var(--mono);
+    flex-shrink: 0;
+  }
+
+  .plan-features li.disabled {
+    color: var(--text-mute);
+    text-decoration: line-through;
+  }
+
+  .plan-features li.disabled::before {
+    content: '×';
+    color: var(--text-mute);
+  }
+
+  .plan .btn-primary, .plan .btn-secondary {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* ━━ FAQ ━━ */
+  .faq-list {
+    max-width: 800px;
+  }
+
+  details {
+    border-bottom: 1px solid var(--line);
+    padding: 1.5rem 0;
+    cursor: pointer;
+  }
+
+  details[open] summary { color: var(--accent); }
+
+  summary {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.2rem;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: color 0.3s;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+
+  summary::after {
+    content: '+';
+    font-family: var(--mono);
+    color: var(--accent);
+    transition: transform 0.3s;
+  }
+
+  details[open] summary::after {
+    transform: rotate(45deg);
+  }
+
+  details p {
+    margin-top: 1rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  /* ━━ DISCLAIMER ━━ */
+  .disclaimer {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    padding: 2rem;
+    margin: 0 3rem;
+    border-left: 3px solid var(--accent);
+  }
+
+  .disclaimer-title {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .disclaimer p {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+
+  /* ━━ FOOTER ━━ */
+  footer {
+    padding: 4rem 3rem 2rem;
+    border-top: 1px solid var(--line);
+    margin-top: 6rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .footer-tag {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    margin-top: 1rem;
+    max-width: 320px;
+    line-height: 1.6;
+  }
+
+  .footer-col h4 {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--text-mute);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-col ul {
+    list-style: none;
+  }
+
+  .footer-col li {
+    margin-bottom: 0.75rem;
+  }
+
+  .footer-col a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+  }
+
+  .footer-col a:hover { color: var(--accent); }
+
+  .footer-bottom {
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-mute);
+    font-size: 0.75rem;
+    font-family: var(--mono);
+    letter-spacing: 0.1em;
+  }
+
+  /* ━━ RESPONSIVE ━━ */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 7rem 1.5rem 3rem;
+      gap: 3rem;
+    }
+    section { padding: 4rem 1.5rem; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .disclaimer { margin: 0 1.5rem; }
+    .footer-bottom { flex-direction: column; gap: 1rem; }
+  }
+
+  /* Fade-in on load */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+
+  .fade-in:nth-child(1) { animation-delay: 0.1s; }
+  .fade-in:nth-child(2) { animation-delay: 0.25s; }
+  .fade-in:nth-child(3) { animation-delay: 0.4s; }
+  .fade-in:nth-child(4) { animation-delay: 0.55s; }
+
+  @keyframes fadeIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">ORÁCULO</div>
+  <ul class="nav-links">
+    <li><a href="#metodo">Método</a></li>
+    <li><a href="#planes">Planes</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#planes" class="nav-cta">Empezar gratis</a>
+</nav>
+
+<!-- ━━ HERO ━━ -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow fade-in">Inteligencia de mercado · Asistida por IA</div>
+    <h1 class="fade-in">
+      Lee el mercado<br>
+      antes de <em>que hable.</em>
+    </h1>
+    <p class="hero-sub fade-in">
+      Análisis profundo de equities globales: sentimiento de noticias, flujos institucionales,
+      datos macroeconómicos y patrones técnicos — sintetizados por modelos de IA en señales
+      accionables, no en humo.
+    </p>
+    <div class="hero-ctas fade-in">
+      <a href="#planes" class="btn-primary">Probar gratis →</a>
+      <a href="#metodo" class="btn-secondary">Cómo funciona</a>
+    </div>
+  </div>
+
+  <div class="terminal fade-in">
+    <div class="terminal-header">
+      <span><span class="live-dot"></span>SEÑALES EN VIVO</span>
+      <span>NYSE · NASDAQ</span>
+    </div>
+
+    <div class="ticker-row">
+      <span class="ticker-sym">NVDA</span>
+      <span class="ticker-name">NVIDIA Corp.</span>
+      <span class="ticker-price">$847.21</span>
+      <span class="ticker-change up">▲ +2.34%</span>
+    </div>
+    <div class="ticker-row">
+      <span class="ticker-sym">AAPL</span>
+      <span class="ticker-name">Apple Inc.</span>
+      <span class="ticker-price">$224.18</span>
+      <span class="ticker-change down">▼ −0.82%</span>
+    </div>
+    <div class="ticker-row">
+      <span class="ticker-sym">TSLA</span>
+      <span class="ticker-name">Tesla Inc.</span>
+      <span class="ticker-price">$312.45</span>
+      <span class="ticker-change up">▲ +4.11%</span>
+    </div>
+    <div class="ticker-row">
+      <span class="ticker-sym">MSFT</span>
+      <span class="ticker-name">Microsoft</span>
+      <span class="ticker-price">$428.93</span>
+      <span class="ticker-change up">▲ +0.94%</span>
+    </div>
+
+    <div class="confidence-bar">
+      <div class="confidence-label">
+        <span>SEÑAL DOMINANTE · NVDA</span>
+        <span>78%</span>
+      </div>
+      <div class="confidence-track">
+        <div class="confidence-fill"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━ MARQUEE ━━ -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="sym">SPX</span> 5,847.21 <span class="up">+0.42%</span></span>
+    <span class="marquee-item"><span class="sym">NDX</span> 20,541.10 <span class="up">+0.81%</span></span>
+    <span class="marquee-item"><span class="sym">BTC</span> 94,128.50 <span class="down">−1.24%</span></span>
+    <span class="marquee-item"><span class="sym">ETH</span> 3,412.22 <span class="up">+2.05%</span></span>
+    <span class="marquee-item"><span class="sym">GLD</span> 2,712.40 <span class="up">+0.31%</span></span>
+    <span class="marquee-item"><span class="sym">OIL</span> 71.85 <span class="down">−0.67%</span></span>
+    <span class="marquee-item"><span class="sym">DXY</span> 104.12 <span class="up">+0.18%</span></span>
+    <span class="marquee-item"><span class="sym">VIX</span> 14.23 <span class="down">−2.41%</span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item"><span class="sym">SPX</span> 5,847.21 <span class="up">+0.42%</span></span>
+    <span class="marquee-item"><span class="sym">NDX</span> 20,541.10 <span class="up">+0.81%</span></span>
+    <span class="marquee-item"><span class="sym">BTC</span> 94,128.50 <span class="down">−1.24%</span></span>
+    <span class="marquee-item"><span class="sym">ETH</span> 3,412.22 <span class="up">+2.05%</span></span>
+    <span class="marquee-item"><span class="sym">GLD</span> 2,712.40 <span class="up">+0.31%</span></span>
+    <span class="marquee-item"><span class="sym">OIL</span> 71.85 <span class="down">−0.67%</span></span>
+    <span class="marquee-item"><span class="sym">DXY</span> 104.12 <span class="up">+0.18%</span></span>
+    <span class="marquee-item"><span class="sym">VIX</span> 14.23 <span class="down">−2.41%</span></span>
+  </div>
+</div>
+
+<!-- ━━ MÉTODO ━━ -->
+<section id="metodo">
+  <div class="section-eyebrow">— El método</div>
+  <h2>Siete vectores. <em>Una sola lectura.</em></h2>
+  <p class="section-sub">
+    El precio no se mueve por una razón. Nuestros modelos cruzan siete dimensiones distintas
+    para identificar las convergencias que importan.
+  </p>
+
+  <div class="factors-grid">
+    <div class="factor">
+      <div class="factor-num">/ 01</div>
+      <span class="factor-icon">◆</span>
+      <h3>Sentimiento de noticias</h3>
+      <p>Procesamos más de 40,000 fuentes diarias — prensa especializada, comunicados oficiales y filings — para detectar el tono real del mercado.</p>
+    </div>
+    <div class="factor">
+      <div class="factor-num">/ 02</div>
+      <span class="factor-icon">◆</span>
+      <h3>Datos macroeconómicos</h3>
+      <p>Tasas de interés, inflación, empleo, PMI. Lectura cruzada de Fed, ECB, BCE y bancos centrales emergentes.</p>
+    </div>
+    <div class="factor">
+      <div class="factor-num">/ 03</div>
+      <span class="factor-icon">◆</span>
+      <h3>Flujos institucionales</h3>
+      <p>Movimientos de hedge funds, dark pool activity y posicionamiento de opciones. Lo que la institución hace, no lo que dice.</p>
+    </div>
+    <div class="factor">
+      <div class="factor-num">/ 04</div>
+      <span class="factor-icon">◆</span>
+      <h3>Patrones técnicos</h3>
+      <p>Más de 80 indicadores clásicos + reconocimiento de patrones por redes neuronales convolucionales.</p>
+    </div>
+    <div class="factor">
+      <div class="factor-num">/ 05</div>
+      <span class="factor-icon">◆</span>
+      <h3>Earnings & fundamentales</h3>
+      <p>Revenue, márgenes, guidance, debt ratios. Análisis comparativo sectorial automatizado.</p>
+    </div>
+    <div class="factor">
+      <div class="factor-num">/ 06</div>
+      <span class="factor-icon">◆</span>
+      <h3>Sentimiento social</h3>
+      <p>Reddit, X, foros financieros. Detección de manías, capitulación y narrativas emergentes.</p>
+    </div>
+    <div class="factor">
+      <div class="factor-num">/ 07</div>
+      <span class="factor-icon">◆</span>
+      <h3>Correlaciones cross-asset</h3>
+      <p>Cómo se mueven divisas, commodities y bonos respecto al activo. La señal nunca vive sola.</p>
+    </div>
+    <div class="factor" style="background: var(--bg-card);">
+      <div class="factor-num" style="color: var(--accent);">∞</div>
+      <h3 style="color: var(--accent);">Síntesis IA</h3>
+      <p>Un meta-modelo pondera los siete vectores y emite una señal con nivel de confianza explícito. Sin cajas negras: cada señal incluye su razonamiento.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ━━ PLANES ━━ -->
+<section id="planes">
+  <div class="section-eyebrow">— Planes</div>
+  <h2>Empieza gratis.<br><em>Decide cuando importe.</em></h2>
+  <p class="section-sub">
+    Sin compromisos. Sin tarjeta requerida para empezar. Cancela cuando quieras.
+  </p>
+
+  <div class="pricing-grid">
+    <div class="plan">
+      <div class="plan-name">Observador</div>
+      <p class="plan-tagline">Para entender el mercado sin compromiso.</p>
+      <div class="plan-price">$0</div>
+      <div class="plan-period">Para siempre</div>
+
+      <ul class="plan-features">
+        <li>3 señales semanales (large caps)</li>
+        <li>Resumen diario de mercado</li>
+        <li>Sentimiento de los 50 tickers más populares</li>
+        <li>Acceso al blog y análisis educativo</li>
+        <li class="disabled">Señales en tiempo real</li>
+        <li class="disabled">Watchlist personalizada</li>
+        <li class="disabled">Alertas por email/SMS</li>
+        <li class="disabled">Backtest histórico</li>
+      </ul>
+
+      <a href="#" class="btn-secondary">Crear cuenta gratuita</a>
+    </div>
+
+    <div class="plan featured">
+      <div class="plan-name">Estratega</div>
+      <p class="plan-tagline">Para quien opera en serio cada semana.</p>
+      <div class="plan-price">$49<span class="plan-price-cents">.99</span></div>
+      <div class="plan-period">/ mes · cancela cuando quieras</div>
+
+      <ul class="plan-features">
+        <li>Señales ilimitadas en tiempo real</li>
+        <li>Todo el mercado: equities, crypto, FX, commodities</li>
+        <li>Watchlist personalizada (hasta 100 activos)</li>
+        <li>Alertas por email, SMS y push</li>
+        <li>Backtest histórico de cualquier señal</li>
+        <li>Razonamiento detallado por señal</li>
+        <li>Acceso a la API (1000 calls/día)</li>
+        <li>Soporte prioritario</li>
+      </ul>
+
+      <a href="#" class="btn-primary">Suscribirme →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ━━ DISCLAIMER ━━ -->
+<div class="disclaimer">
+  <div class="disclaimer-title">⚠ Aviso legal importante</div>
+  <p>
+    ORÁCULO es una herramienta de información y análisis. No constituye asesoramiento financiero,
+    de inversión, legal ni fiscal. La inversión en mercados conlleva riesgo de pérdida total del
+    capital. Las rentabilidades pasadas no garantizan resultados futuros. Cada usuario es responsable
+    de sus propias decisiones de inversión. Si lo necesita, consulte a un asesor financiero
+    autorizado por el regulador de su jurisdicción.
+  </p>
+</div>
+
+<!-- ━━ FAQ ━━ -->
+<section id="faq">
+  <div class="section-eyebrow">— Preguntas</div>
+  <h2>Lo que <em>quieres saber.</em></h2>
+
+  <div class="faq-list">
+    <details>
+      <summary>¿Qué tan precisas son las señales?</summary>
+      <p>Publicamos el historial de aciertos completo y auditable de cada modelo, sin maquillaje. Ninguna señal de mercado tiene 100% de acierto — quien afirma lo contrario miente. Lo que hacemos es ofrecer una ventaja estadística medible y transparente.</p>
+    </details>
+    <details>
+      <summary>¿Esto es asesoramiento financiero?</summary>
+      <p>No. Somos una herramienta de información y análisis. No te decimos qué hacer con tu dinero. Te damos datos, señales y razonamientos para que tomes tus propias decisiones informadas.</p>
+    </details>
+    <details>
+      <summary>¿Puedo cancelar la suscripción?</summary>
+      <p>En cualquier momento, sin penalización. La cancelación es efectiva al final del ciclo de facturación en curso.</p>
+    </details>
+    <details>
+      <summary>¿Qué mercados cubren?</summary>
+      <p>NYSE, NASDAQ y los principales índices europeos en el plan Estratega. Crypto (top 50), FX (majors) y commodities también incluidos.</p>
+    </details>
+    <details>
+      <summary>¿Necesito experiencia previa en trading?</summary>
+      <p>No. Cada señal incluye un explicador claro del razonamiento detrás. Pero recomendamos no invertir dinero que no puedas permitirte perder, sin importar lo "segura" que parezca cualquier señal.</p>
+    </details>
+    <details>
+      <summary>¿Cómo protegen mis datos?</summary>
+      <p>Cifrado en tránsito y reposo, autenticación de dos factores, cumplimiento GDPR. Nunca compartimos ni vendemos tus datos a terceros.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ━━ FOOTER ━━ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="logo">ORÁCULO</div>
+      <p class="footer-tag">
+        Inteligencia de mercado asistida por IA. Análisis transparente. Decisiones informadas.
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>Producto</h4>
+      <ul>
+        <li><a href="#">Características</a></li>
+        <li><a href="#planes">Planes</a></li>
+        <li><a href="#">API</a></li>
+        <li><a href="#">Roadmap</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Compañía</h4>
+      <ul>
+        <li><a href="#">Sobre nosotros</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contacto</a></li>
+        <li><a href="#">Carreras</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Términos</a></li>
+        <li><a href="#">Privacidad</a></li>
+        <li><a href="#">Aviso de riesgo</a></li>
+        <li><a href="#">Cookies</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 ORÁCULO · Todos los derechos reservados</span>
+    <span>v1.0.0 · build 2026.05</span>
+  </div>
+</footer>
+
+</body>
+</html>
